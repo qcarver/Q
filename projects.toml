@@ -1,3 +1,11 @@
+[projects.Twits]
+name = "Maxview Debugging Twit"
+source = "../Twits"
+route = "Twits"
+summary = "Spin the virtual version of a handmade holiday gift for Dev, I&T, and management."
+include_publicly = true
+include_files = ["index.html", "assets/img-2674.mp4"]
+
 [projects.Thesis]
 name = "Thesis"
 source = "../Thesis"
