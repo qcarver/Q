@@ -6,6 +6,14 @@ summary = "Spin the virtual version of a handmade holiday gift for Dev, I&T, and
 include_publicly = true
 include_files = ["index.html", "assets/img-2674.mp4"]
 
+[projects.resume]
+name = "Resume"
+source = "../resume"
+route = "resume"
+summary = "Quinn Carver's selected software-engineering experience, education, technical range, and systems-integration work."
+include_publicly = true
+include_files = ["index.html"]
+
 [projects.Thesis]
 name = "Thesis"
 source = "../Thesis"
