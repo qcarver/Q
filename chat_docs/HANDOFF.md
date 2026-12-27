@@ -21,7 +21,7 @@ The authoritative requirements and preliminary architecture are in [`chat_docs/P
 
 An omitted repository's identity must not occur anywhere in the public artifact, including HTML, JavaScript, CSS, JSON, comments, documentation, URLs, source maps, submodule declarations, image metadata, or hidden elements. Client-side hiding is not privacy. Filter before rendering or copying.
 
-Do not put real private/local omitted-project names into tracked examples or tests. Use obviously fictional fixtures. Keep target-specific private metadata outside anything copied or published publicly.
+Do not put real private/local omitted-project names into tracked examples, tests, or `projects.toml`. Use obviously fictional fixtures. Keep target-specific private metadata in the ignored `local-sites.toml`, outside anything copied or published publicly. Public builds do not read that file; local and LAN builds merge its entries into the tracked public project list.
 
 ## Recommended next implementation slice
 

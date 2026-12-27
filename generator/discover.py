@@ -10,8 +10,19 @@ from .models import Project
 
 def discover(config_path: Path, *, public: bool = False) -> list[Project]:
     data = tomllib.loads(config_path.read_text(encoding="utf-8"))
+    definitions = dict(data.get("projects", {}))
+    local_config_path = config_path.parent / "local-sites.toml"
+    if not public and local_config_path.is_file():
+        local_data = tomllib.loads(local_config_path.read_text(encoding="utf-8"))
+        local_definitions = local_data.get("projects", {})
+        collisions = definitions.keys() & local_definitions.keys()
+        if collisions:
+            names = ", ".join(sorted(collisions))
+            raise ValueError(f"local-sites.toml repeats project IDs: {names}")
+        definitions.update(local_definitions)
+
     projects: list[Project] = []
-    for project_id, item in data.get("projects", {}).items():
+    for project_id, item in definitions.items():
         include_publicly = bool(item.get("include_publicly", False))
         if public and not include_publicly:
             continue
