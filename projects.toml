@@ -20,7 +20,7 @@ source = "../lantern-house"
 route = "LanternHouse"
 summary = "A playable, open-ended graphical adventure experiment about two brothers building a room as they play."
 include_publicly = true
-include_files = ["index.html", "assets"]
+include_files = ["index.html", "soundboard.js", "assets"]
 
 [projects.Thesis]
 name = "Thesis"
