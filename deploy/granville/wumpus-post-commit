@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Git invokes this after a successful local Wumpus commit on Granville.
+systemctl --user start --no-block uberproject-q-granville.service

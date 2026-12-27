@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import shutil
+import json
 import tomllib
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .copy_sites import copy_sites
@@ -22,6 +24,20 @@ def build(root: Path, target: str = "local") -> Path:
     # Local development routes point at the enrolled working trees so they do
     # not become stale between builds. Public artifacts remain isolated copies.
     copy_sites(projects, output, live_links=target == "local")
+    (output / "q-version.json").write_text(
+        json.dumps(
+            {
+                "generated_at": datetime.now(timezone.utc).isoformat(),
+                "target": target,
+                "q_commit": read_git_metadata(root).get("commit"),
+                "projects": {
+                    project.route: project.commit for project in projects
+                },
+            },
+            indent=2,
+        ) + "\n",
+        encoding="utf-8",
+    )
     write_index(
         output / "index.html",
         render(

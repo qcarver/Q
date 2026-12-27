@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch Wumpus commits for Granville deployment
+
+[Path]
+PathChanged=/home/qcarver/Dev/wumpus/.git/logs/HEAD
+Unit=uberproject-q-granville.service
+
+[Install]
+WantedBy=default.target
