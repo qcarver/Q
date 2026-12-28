@@ -52,3 +52,11 @@ summary = "Uses ArUco fiducials to identify depot-bin locations and highlight a 
 include_publicly = false
 category = "public"
 include_files = ["index.html", "depotMgr_demo_screenshot.png"]
+
+[projects.maxheadroom_esp32_composite_video]
+name = "Max Headroom ESP32 Composite Video"
+source = "../MaxHeadroom-ESP32CompositeVideo"
+route = "MaxHeadroomESP32CompositeVideo"
+summary = "An ESP32 generates composite video for 2D graphics and 3D meshes, with image tools and a bobbling Max Headroom fork."
+include_publicly = true
+include_files = ["index.html"]

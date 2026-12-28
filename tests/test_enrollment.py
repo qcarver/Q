@@ -15,7 +15,7 @@ ROOT = Path(__file__).parents[1]
 def test_public_projects_are_enrolled_and_newest_first():
     projects = discover(ROOT / "projects.toml", public=True)
     assert {project.id for project in projects} == {
-        "Wumpus", "NatesClock", "Twits", "resume",
+        "Wumpus", "NatesClock", "Twits", "resume", "maxheadroom_esp32_composite_video",
     }
     assert projects == sorted(projects, key=lambda project: project.committed_at, reverse=True)
 
