@@ -19,7 +19,7 @@ name = "Lantern House"
 source = "../lantern-house"
 route = "LanternHouse"
 summary = "A playable, open-ended graphical adventure experiment about two brothers building a room as they play."
-include_publicly = true
+include_publicly = false
 include_files = ["index.html", "soundboard.js", "assets"]
 
 [projects.Thesis]
@@ -27,7 +27,7 @@ name = "Thesis"
 source = "../Thesis"
 route = "Thesis"
 summary = "A context-free method of visualizing streaming object data to help identify predictor data for known events."
-include_publicly = true
+include_publicly = false
 
 [projects.Wumpus]
 name = "Hunt the Wumpus"
